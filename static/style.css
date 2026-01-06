@@ -1,0 +1,151 @@
+body{
+    background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+    font-family:"Segoe UI",sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    color:white;
+    animation: fadeIn 1s ease;
+}
+
+@keyframes fadeIn{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+
+/* LOGIN / REGISTER */
+.auth-container{
+    width:100%;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.auth-card{
+    background:#1f2a38;
+    padding:40px;
+    border-radius:22px;
+    width:420px;
+    box-shadow:0 0 35px rgba(0,255,204,0.35);
+    text-align:center;
+    animation: slideUp 0.8s ease;
+}
+
+@keyframes slideUp{
+    from{transform:translateY(40px);opacity:0;}
+    to{transform:translateY(0);opacity:1;}
+}
+
+.auth-card h1{
+    color:#00ffcc;
+    font-size:32px;
+    margin-bottom:8px;
+}
+.auth-card p{
+    color:#aaa;
+    margin-bottom:25px;
+}
+
+/* INPUTS & BUTTONS */
+input,button{
+    width:100%;
+    padding:14px;
+    margin:10px 0;
+    border:none;
+    border-radius:12px;
+    font-size:15px;
+}
+
+button{
+    background:#00ffcc;
+    color:#000;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+button:hover{
+    background:#00e6b8;
+    transform:scale(1.03);
+}
+
+/* DASHBOARD */
+.dashboard-container{
+    width:88%;
+    background:#1f2a38;
+    padding:35px;
+    border-radius:22px;
+    box-shadow:0 0 35px rgba(0,255,204,0.3);
+    animation: slideUp 0.8s ease;
+}
+
+/* HEADER */
+.dash-header{
+    text-align:center;
+    margin-bottom:25px;
+}
+.dash-header h1{
+    color:#00ffcc;
+    font-size:34px;
+}
+.dash-header p{
+    color:#bbb;
+    font-size:16px;
+}
+
+/* SHORTENER BAR */
+.shortener-box{
+    background:#0f2027;
+    padding:20px;
+    border-radius:14px;
+    margin-bottom:25px;
+}
+.shortener-box form{
+    display:flex;
+}
+.shortener-box input{
+    flex:1;
+    border-radius:12px 0 0 12px;
+}
+.shortener-box button{
+    width:200px;
+    border-radius:0 12px 12px 0;
+}
+
+/* TABLE */
+.table-box{
+    background:#0f2027;
+    padding:20px;
+    border-radius:14px;
+}
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+th{
+    background:#00ffcc;
+    color:#000;
+    padding:12px;
+    font-size:15px;
+}
+td{
+    padding:12px;
+    border-bottom:1px solid #333;
+}
+td.original{
+    max-width:420px;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+}
+td.clicks{
+    color:#00ffcc;
+    font-weight:bold;
+    text-align:center;
+}
+tr:hover{
+    background:rgba(0,255,204,0.05);
+}
+
+a{color:#00ffcc;}

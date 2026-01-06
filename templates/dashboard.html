@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>URL Shortener Dashboard</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="dashboard-container">
+
+    <div class="dash-header">
+        <h1>🔗 URL Shortener Dashboard</h1>
+        <p>Create, manage & track your links in real time</p>
+    </div>
+
+    <div class="shortener-box">
+        <form method="post">
+            <input name="url" placeholder="Paste your long URL here..." required>
+            <button>Shorten URL</button>
+        </form>
+    </div>
+
+    <div class="table-box">
+        <table>
+            <tr>
+                <th>Original URL</th>
+                <th>Short Link</th>
+                <th>Copy</th>
+                <th>Total Clicks</th>
+            </tr>
+            {% for r in data %}
+            <tr>
+                <td class="original">{{ r[1] }}</td>
+
+                <td>
+                    <a id="link{{ loop.index }}" href="/{{ r[2] }}" target="_blank">
+                        {{ request.host }}/{{ r[2] }}
+                    </a>
+                </td>
+
+                <td style="text-align:center">
+                    <button type="button" onclick="copyLink('link{{ loop.index }}')">
+                        📋 Copy
+                    </button>
+                </td>
+
+                <td class="clicks">{{ r[3] }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+</div>
+
+<script>
+function copyLink(id){
+    let text = document.getElementById(id).innerText;
+    navigator.clipboard.writeText("http://" + text);
+    alert("Short URL copied to clipboard!");
+}
+</script>
+
+</body>
+</html>
